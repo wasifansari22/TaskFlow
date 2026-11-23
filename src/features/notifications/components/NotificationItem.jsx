@@ -81,13 +81,13 @@ const NotificationItem = ({ notification, onRead, onDelete, onAction }) => {
 
     return (
         <div
-            className={`border-b border-slate-100 px-4 py-4 transition dark:border-slate-800 ${notification.read
-                ? "bg-white dark:bg-slate-900"
-                : "border-l-2 border-l-blue-500 bg-blue-50/40 dark:bg-blue-950/30"
+            className={`border-b border-slate-100 px-5 py-4 transition-colors last:border-b-0 dark:border-slate-800 ${notification.read
+                ? "bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800/40"
+                : "border-l-2 border-l-indigo-500 bg-indigo-50/60 hover:bg-indigo-50 dark:border-l-indigo-400 dark:bg-indigo-500/[0.07] dark:hover:bg-indigo-500/11"
                 }`}
         >
             <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-800">
+                <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/70 bg-slate-50 dark:border-slate-700/70 dark:bg-slate-800">
                     {getIcon()}
                 </div>
 
@@ -96,9 +96,9 @@ const NotificationItem = ({ notification, onRead, onDelete, onAction }) => {
                         <button
                             type="button"
                             onClick={handleNotificationClick}
-                            className={`min-w-0 flex-1 cursor-pointer rounded text-left text-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${notification.read
+                            className={`min-w-0 flex-1 cursor-pointer rounded text-left text-sm transition-colors hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:hover:text-indigo-300 ${notification.read
                                 ? "font-medium text-slate-700 dark:text-slate-300"
-                                : "font-semibold text-slate-900 dark:text-slate-100"
+                                : "font-semibold text-slate-900 dark:text-white"
                                 }`}
                         >
                             {notification.title}
@@ -126,12 +126,12 @@ const NotificationItem = ({ notification, onRead, onDelete, onAction }) => {
                     <button
                         type="button"
                         onClick={handleNotificationClick}
-                        className="mt-1 block w-full cursor-pointer truncate rounded text-left text-sm text-slate-500 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-slate-400 dark:hover:text-slate-200"
+                        className="mt-1 block w-full cursor-pointer truncate rounded text-left text-xs leading-5 text-slate-500 transition-colors hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:text-slate-400 dark:hover:text-slate-200"
                     >
                         {notification.message}
                     </button>
 
-                    <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+                    <p className="mt-2 text-[11px] font-medium text-slate-400 dark:text-slate-500">
                         {formattedTime}
                     </p>
                 </div>

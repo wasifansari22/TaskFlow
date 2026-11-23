@@ -102,15 +102,15 @@ const NotificationPanel = ({ onClose }) => {
 
     return (
         <>
-            <div className="fixed inset-x-4 top-16 z-50 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-96">
+            <div className="fixed inset-x-3 top-18 z-50 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-100">
                 {/* Header */}
-                <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+                <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 px-5 py-4 dark:border-slate-800">
                     <div className="min-w-0">
-                        <h2 className="font-semibold text-slate-900 dark:text-slate-100">
+                        <h2 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">
                             Notifications
                         </h2>
 
-                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                             {unreadCount > 0
                                 ? `${unreadCount} unread`
                                 : "You're all caught up"}
@@ -142,15 +142,15 @@ const NotificationPanel = ({ onClose }) => {
 
                 {/* Notifications */}
                 {notifications.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 dark:bg-slate-800">
                             <BellOff
                                 size={21}
                                 className="text-slate-400 dark:text-slate-500"
                             />
                         </div>
 
-                        <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">
+                        <p className="mt-4 text-sm font-semibold text-slate-800 dark:text-slate-200">
                             No notifications
                         </p>
 
@@ -159,7 +159,7 @@ const NotificationPanel = ({ onClose }) => {
                         </p>
                     </div>
                 ) : (
-                    <div className="max-h-[min(28rem,calc(100vh-10rem))] overflow-y-auto">
+                    <div className="max-h-[min(30rem,calc(100vh-10rem))] overflow-y-auto">
                         {notifications.map((notification) => (
                             <NotificationItem
                                 key={notification.id}
@@ -171,7 +171,7 @@ const NotificationPanel = ({ onClose }) => {
                         ))}
                     </div>
                 )}
-            </div>
+            </div >
 
             <Modal
                 isOpen={isClearModalOpen}

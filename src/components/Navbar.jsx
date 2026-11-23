@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link, NavLink, useNavigate } from "react-router";
-import { Bell } from "lucide-react";
+import { Bell, Menu, X, ChevronDown } from "lucide-react";
 import { mainNavigation, secondaryNavigation } from "../constants/navigation";
 import { selectUnreadNotificationCount } from "../features/notifications/notificationSelectors";
 import { fetchNotificationsAsync, getNotificationOwnerKey } from "../features/notifications/notificationSlice";
@@ -118,22 +118,22 @@ const Navbar = () => {
 
     return (
         <>
-            <header className="relative flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 transition-colors duration-200 dark:border-slate-700 dark:bg-slate-900 sm:px-6">
+            <header className="relative z-40 flex h-19 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900/95 sm:px-6 lg:px-8">
                 <div className="flex items-center gap-3">
                     <button
                         type="button"
                         onClick={() => setIsMenuOpen((previous) => !previous)}
-                        className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:hidden"
+                        className="rounded-xl p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white lg:hidden"
                         aria-label="Toggle navigation menu"
                         aria-expanded={isMenuOpen}
                     >
                         <span className="text-xl">
-                            {isMenuOpen ? "✕" : "☰"}
+                            {isMenuOpen ? <X size={21} /> : <Menu size={21} />}
                         </span>
                     </button>
 
                     <div>
-                        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        <h2 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
                             Workspace
                         </h2>
                         <p className="hidden text-xs text-slate-500 dark:text-slate-400 sm:block">
@@ -150,7 +150,7 @@ const Navbar = () => {
                             onClick={() =>
                                 setIsNotificationOpen((previous) => !previous)
                             }
-                            className="relative cursor-pointer rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                            className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-500 transition-all hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
                             aria-label={
                                 unreadCount > 0
                                     ? `Notifications, ${unreadCount} unread`
@@ -162,7 +162,7 @@ const Navbar = () => {
                             <Bell size={20} />
 
                             {unreadCount > 0 && (
-                                <span className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-bold text-white">
+                                <span className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-indigo-600 px-1 text-[10px] font-bold text-white dark:border-slate-900">
                                     {unreadCount > 9 ? "9+" : unreadCount}
                                 </span>
                             )}
@@ -185,12 +185,12 @@ const Navbar = () => {
                             onClick={() =>
                                 setIsProfileOpen((previous) => !previous)
                             }
-                            className="flex cursor-pointer items-center gap-3 rounded-lg p-1.5 transition hover:bg-slate-50 dark:hover:bg-slate-800"
+                            className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-transparent p-1.5 transition-all hover:border-slate-200 hover:bg-slate-50 dark:hover:border-slate-800 dark:hover:bg-slate-800/70"
                             aria-label="Open profile menu"
                             aria-expanded={isProfileOpen}
                             aria-haspopup="menu"
                         >
-                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20">
                                 {currentUser?.name
                                     ? currentUser.name
                                         .split(" ")
@@ -215,7 +215,7 @@ const Navbar = () => {
                         {isProfileOpen && (
                             <div
                                 role="menu"
-                                className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-700 dark:bg-slate-900"
+                                className="absolute right-0 top-full z-50 mt-3 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/30"
                             >
                                 <div className="border-b border-slate-100 px-3 py-3 dark:border-slate-700">
                                     <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -239,50 +239,53 @@ const Navbar = () => {
                         )}
                     </div>
                 </div>
+
+                {/* Mobile Navigation */}
+                {isMenuOpen && (
+                    <div className="absolute inset-x-0 top-full z-40 border-b border-slate-200 bg-white p-4 shadow-xl shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20 lg:hidden">
+                        <Link
+                            to="/"
+                            onClick={() => setIsMenuOpen(false)}
+                            className="mb-4 flex items-center gap-3 rounded-lg px-2 py-2"
+                            aria-label="Go to Dashboard"
+                        >
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white shadow-sm">
+                                T
+                            </div>
+
+                            <div>
+                                <p className="text-base font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100">
+                                    TaskFlow
+                                </p>
+
+                                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                    Work smarter
+                                </p>
+                            </div>
+                        </Link>
+
+                        <nav className="space-y-1">
+                            {navigation.map((item) => (
+                                <NavLink
+                                    key={item.path}
+                                    to={item.path}
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className={({ isActive }) =>
+                                        `block rounded-xl px-3.5 py-3 text-sm font-medium transition-colors ${isActive
+                                            ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300"
+                                            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                                        }`
+                                    }
+                                >
+                                    {item.name}
+                                </NavLink>
+                            ))}
+                        </nav>
+                    </div>
+                )}
             </header>
 
-            {isMenuOpen && (
-                <div className="border-b border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900 lg:hidden">
-                    <Link
-                        to="/"
-                        onClick={() => setIsMenuOpen(false)}
-                        className="mb-4 flex items-center gap-3 rounded-lg px-2 py-2"
-                        aria-label="Go to Dashboard"
-                    >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white shadow-sm">
-                            T
-                        </div>
 
-                        <div>
-                            <p className="text-base font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100">
-                                TaskFlow
-                            </p>
-
-                            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                                Work smarter
-                            </p>
-                        </div>
-                    </Link>
-
-                    <nav className="space-y-1">
-                        {navigation.map((item) => (
-                            <NavLink
-                                key={item.path}
-                                to={item.path}
-                                onClick={() => setIsMenuOpen(false)}
-                                className={({ isActive }) =>
-                                    `block rounded-lg px-3 py-2.5 text-sm font-medium transition ${isActive
-                                        ? "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
-                                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-                                    }`
-                                }
-                            >
-                                {item.name}
-                            </NavLink>
-                        ))}
-                    </nav>
-                </div>
-            )}
         </>
     );
 }

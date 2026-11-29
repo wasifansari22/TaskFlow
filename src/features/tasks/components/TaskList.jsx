@@ -1,3 +1,5 @@
+
+import { ListTodo, Search, SlidersHorizontal } from "lucide-react";
 import { useSelector } from "react-redux";
 import { selectAllTasks } from "../taskSelectors";
 import TaskCard from "./TaskCard";
@@ -5,54 +7,69 @@ import TaskCard from "./TaskCard";
 function TaskList({ filter, search, onEdit, onClearFilters }) {
     const tasks = useSelector(selectAllTasks);
 
+    const searchTerm = search.trim().toLowerCase();
+
     const filteredTasks = tasks.filter((task) => {
         const matchesFilter = filter === "All" || task.status === filter;
 
-        const searchTerm = search.toLowerCase();
-
-        const matchesSearch = task.title.toLowerCase().includes(searchTerm) || task.description.toLowerCase().includes(searchTerm);
+        const matchesSearch =
+            (task.title || "").toLowerCase().includes(searchTerm) ||
+            (task.description || "").toLowerCase().includes(searchTerm);
 
         return matchesFilter && matchesSearch;
     });
 
     if (filteredTasks.length === 0) {
         const hasTasks = tasks.length > 0;
+        const hasActiveFilters = filter !== "All" || search.trim() !== "";
 
         return (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
-                <p className="font-medium text-slate-900 dark:text-slate-100">
-                    {hasTasks ? "No tasks found" : "No tasks yet"}
-                </p>
+            <section className="rounded-2xl border border-slate-200/80 bg-white px-5 py-14 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:px-8">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                    {hasTasks ? (
+                        <Search size={23} />
+                    ) : (
+                        <ListTodo size={23} />
+                    )}
+                </div>
 
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                <h3 className="mt-5 text-base font-semibold text-slate-900 dark:text-white">
+                    {hasTasks ? "No matching tasks" : "No tasks yet"}
+                </h3>
+
+                <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">
                     {hasTasks
-                        ? "Try changing your search or filter."
-                        : "Create your first task to start organizing your work."}
+                        ? "We couldn't find any tasks matching your current search or status filter. Try adjusting them."
+                        : "Your task list is currently empty. Create your first task to start organizing your work."}
                 </p>
 
-                {hasTasks && (
+                {hasActiveFilters && (
                     <button
                         type="button"
                         onClick={onClearFilters}
-                        className="mt-4 rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                        className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-indigo-500/30 dark:hover:bg-indigo-500/10 dark:hover:text-indigo-300"
                     >
-                        Clear search &amp; filters
+                        <SlidersHorizontal size={15} />
+                        Clear search and filters
                     </button>
                 )}
-            </div>
+            </section>
         );
     }
 
     return (
-        <div className="space-y-3">
-            {filteredTasks.map((task) => (
-                <TaskCard
-                    key={task.id}
-                    task={task}
-                    onEdit={onEdit}
-                />
-            ))}
-        </div>
+        <section className="space-y-4">
+            {/* Task cards */}
+            <div className="space-y-3">
+                {filteredTasks.map((task) => (
+                    <TaskCard
+                        key={task.id}
+                        task={task}
+                        onEdit={onEdit}
+                    />
+                ))}
+            </div>
+        </section>
     );
 }
 
